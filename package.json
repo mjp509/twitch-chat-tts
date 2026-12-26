@@ -1,0 +1,12 @@
+{
+  "name": "twitch-chat-tts",
+  "version": "1.0.0",
+  "description": "Reads your Twitch chat out loud in OBS with a free AI voice that runs on your own PC.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dev-server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

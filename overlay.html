@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Twitch Chat TTS</title>
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  #note {
+    display: inline-block; margin: 12px; padding: 10px 14px; border-radius: 10px; max-width: 80vw;
+    font: 600 18px/1.4 system-ui, "Segoe UI", sans-serif; color: #fff; background: rgba(18,16,20,.88);
+    white-space: pre-wrap;
+  }
+  #note[hidden] { display: none; }
+</style>
+</head>
+<body>
+<div id="note" hidden></div>
+<script type="module" src="js/overlay.js"></script>
+</body>
+</html>

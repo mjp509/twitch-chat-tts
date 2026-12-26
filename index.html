@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch Chat TTS</title>
+  <meta name="description" content="A free AI voice that reads your Twitch chat in OBS. One browser source, no account, no limits.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💬</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Twitch Chat TTS</h1>
+    <p>A free AI voice that reads your Twitch chat in OBS. No account, no key, no limits.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2><span class="num">1</span> Your channel</h2>
+      <input id="channel" placeholder="Your Twitch name" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Twitch channel">
+    </section>
+
+    <section class="card">
+      <h2><span class="num">2</span> Pick a voice</h2>
+      <div class="row">
+        <select id="voice" aria-label="Voice"></select>
+        <button id="play" class="ghost">Hear it</button>
+      </div>
+      <p id="play-note" class="muted" role="status">The first listen downloads the voice (65 MB).</p>
+      <label class="slider">Volume <input id="volume" type="range" min="0" max="100" step="5"> <output id="volume-value"></output></label>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">3</span> What gets read</h2>
+      <div class="grid">
+        <label>Whose messages
+          <select id="who">
+            <option value="everyone">Everyone</option>
+            <option value="subs">Subs, VIPs and mods</option>
+            <option value="vips">VIPs and mods</option>
+            <option value="mods">Mods only</option>
+          </select>
+        </label>
+        <label>Only messages starting with
+          <input id="command" placeholder="Blank reads all of chat" autocomplete="off" spellcheck="false">
+        </label>
+        <label>Longest message (characters)
+          <input id="maxLength" type="number" min="20" max="500">
+        </label>
+        <label>Seconds between messages, per person
+          <input id="cooldown" type="number" min="0" max="3600">
+        </label>
+        <label class="wide">Never read messages with these words (separate with commas)
+          <input id="block" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="wide">Never read these accounts (common bots are already skipped)
+          <input id="ignore" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="check"><input id="names" type="checkbox"> Say who sent the message</label>
+        <label class="check"><input id="emotes" type="checkbox"> Read emote names out loud</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="num">4</span> Add it to OBS</h2>
+      <div class="row">
+        <input id="url" readonly aria-label="Browser source URL">
+        <button id="copy">Copy</button>
+      </div>
+      <ol>
+        <li>In OBS, under <b>Sources</b>, click <b>+</b> and choose <b>Browser</b>.</li>
+        <li>Paste the link into <b>URL</b> and tick <b>Control audio via OBS</b>. Click OK.</li>
+        <li>To hear it yourself: in the <b>Audio Mixer</b>, open <b>Advanced Audio Properties</b> and set it to <b>Monitor and Output</b>.</li>
+      </ol>
+      <p class="muted">The first time, it shows a small download note, then goes invisible. Say something in your chat to test it.</p>
+    </section>
+
+    <section class="card">
+      <h2>Chat commands for you and your mods</h2>
+      <p><code>!ttsskip</code> stops the current message. <code>!ttsoff</code> goes quiet until <code>!ttson</code>.</p>
+      <p class="muted">Deleting a message or timing someone out also stops it being read.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://github.com/mjp509/twitch-chat-tts">Code on GitHub</a> · Voice by <a href="https://gradium.ai/phonon">Phonon</a> · Not affiliated with Twitch
+  </footer>
+  <script type="module" src="js/setup.js"></script>
+</body>
+</html>
