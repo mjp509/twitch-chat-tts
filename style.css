@@ -1,6 +1,6 @@
 :root {
   --bg: #121014; --card: #1c1920; --line: #2e2a33; --text: #f1eef3; --muted: #a39fab;
-  --pink: #f47ee4; --pink-ink: #2a0a25; --bad: #ff8f8f;
+  --pink: #f47ee4; --pink-ink: #2a0a25; --bad: #ff8f8f; --good: #4ade80;
   color-scheme: dark; accent-color: var(--pink);
 }
 * { box-sizing: border-box; }
@@ -40,4 +40,9 @@ button:disabled { opacity: .5; cursor: default; }
 .grid label { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-size: 13px; color: var(--muted); }
 .grid .wide { grid-column: 1 / -1; }
 .grid .check { flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; color: var(--text); font-size: 15px; }
-.check input { width: 17px; height: 17px; margin: 0; }
+.panel { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.panel ol { margin: 0 0 10px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.muted.good { color: var(--good); }
+[hidden] { display: none !important; }
+.check input { width: 17px; height: 17px; margin: 0; flex: none; }

@@ -60,7 +60,8 @@ async function start() {
   const engine = await loadWithRetry();
   const speaker = new Speaker(engine, {
     volume: settings.volume,
-    maxQueue: settings.maxQueue,
+    // Viewers paid points for these, so never drop one for being too far back in the queue.
+    maxQueue: settings.reward ? Infinity : settings.maxQueue,
     onStart: ({ text, voice }) => debug(`${voice}: ${text}`),
     onError: (error) => debug(`Couldn't say that: ${error.message}`),
   });
@@ -91,7 +92,9 @@ async function start() {
     room(id) {
       if (id === room) return;
       room = id;
-      loadEmoteNames(id, reader.emoteNames).then((n) => debug(`Skipping ${n} 7TV, BTTV and FFZ emotes`));
+      const load = () => loadEmoteNames(id, reader.emoteNames);
+      load().then((n) => debug(`Knows ${n} 7TV, BTTV and FFZ emotes`));
+      setInterval(load, 10 * 60_000); // pick up emotes added during the stream
     },
     message(message) {
       if (control(message) || paused) return;

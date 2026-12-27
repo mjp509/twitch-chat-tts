@@ -7,7 +7,9 @@ A free AI voice that reads your Twitch chat out loud in OBS. It's one browser so
 - **Free with no limits.** The voice runs on your own PC, so there's no account, API key or monthly character cap.
 - **Fast.** It starts talking about half a second after a message is sent.
 - **42 voices.** By default each chatter is given one of 30 natural voices and keeps it. The other 12 are characters, like a pirate, a demon and an ogre.
-- **Made for chat.** Skips bots, commands, links and emotes (Twitch, 7TV, BTTV and FFZ), and knows what "ngl" and "glhf" mean.
+- **Works with 7TV emotes.** BTTV, FFZ and Twitch emotes too. `catJAM` is said as "cat jam", and a wall of `KEKW` is only said once.
+- **Channel points, if you want.** Read everything, only `!tts` messages, or only messages sent through a channel point reward.
+- **Made for chat.** Skips bots, commands and links, and knows what "ngl" and "glhf" mean.
 - **Safe to leave on.** Deleting a message or timing someone out stops it being read, even halfway through.
 
 ## Setup
@@ -18,6 +20,19 @@ A free AI voice that reads your Twitch chat out loud in OBS. It's one browser so
 4. To hear it yourself: **Audio Mixer → Advanced Audio Properties**, and set it to **Monitor and Output**.
 
 The first time, OBS downloads the voice (65 MB) and shows a small progress note. After that the source is invisible.
+
+## Use a channel point reward
+
+With this on, only messages sent through the reward are read. You need Twitch Affiliate or Partner, but there's still nothing to log in to.
+
+1. On Twitch, open **Creator Dashboard → Viewer Rewards → Channel Points** and make a reward. Turn on **Require Viewer to Enter Text**, or the message won't reach chat.
+2. On the setup page, set **Which messages** to **Only a channel point reward** and click **Connect reward**.
+3. Redeem it in your own chat with any message. The page spots it and adds the reward to your link.
+4. Put the new link in your OBS source.
+
+To skip making a reward, redeem Twitch's own **Highlight My Message** in step 3.
+
+The voice doesn't refund points. If a message is blocked by your settings, refund it from Twitch's reward queue.
 
 ## Chat commands
 
@@ -41,10 +56,11 @@ The setup page covers the main ones. They all live in the link, so you can also 
 | `names` | `1` | Say who sent the message. `0` turns it off |
 | `who` | `everyone` | `everyone`, `subs`, `vips` or `mods` |
 | `command` | | Only read messages starting with this, e.g. `!tts` |
+| `reward` | | Only read messages sent through this channel point reward. The setup page fills it in |
 | `maxLength` | `200` | Longest message to read, in characters |
 | `cooldown` | `0` | Seconds before the same person is read again |
-| `maxQueue` | `8` | Messages waiting to be read. Past this, the oldest is dropped |
-| `emotes` | `0` | `1` reads emote names out loud |
+| `maxQueue` | `8` | Messages waiting to be read. Past this, the oldest is dropped. Rewards are never dropped |
+| `emotes` | `1` | Say emotes by name. `0` skips them, except ones named like normal words, such as `hi` |
 | `block` | | Messages with these words are never read, separated by commas |
 | `ignore` | | Accounts that are never read, separated by commas |
 | `debug` | `0` | `1` shows what the overlay is doing |
@@ -60,7 +76,7 @@ There is no built-in swear filter. If you use Twitch's AutoMod or blocked terms,
 ## Troubleshooting
 
 - **No sound:** check the source isn't muted in the Audio Mixer. If viewers hear it but you don't, do step 4 of the setup.
-- **It ignores my test message:** messages starting with `!`, links and emote-only messages are skipped on purpose. Add `&debug=1` to the link to see what it's doing.
+- **It ignores my test message:** messages starting with `!`, links and faces like `D:` are skipped on purpose. Add `&debug=1` to the link to see what it's doing.
 - **Anything else:** right-click the source and choose **Refresh**.
 
 ## Why this voice

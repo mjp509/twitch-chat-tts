@@ -1,4 +1,5 @@
 // The setup page: turns the form into an overlay URL and previews voices.
+import { connectChat, HIGHLIGHT } from "./chat.js";
 import { cleanChannel, DEFAULTS, parseSettings, toQuery } from "./settings.js";
 import { Speaker } from "./speaker.js";
 import { loadVoice, voiceFor } from "./voice.js";
@@ -23,7 +24,12 @@ for (const [label, match] of GROUPS) {
   $("voice").append(group);
 }
 
+// The connected channel point reward, and the channel it belongs to.
+let reward = { id: "", channel: "" };
+
 function fill(settings) {
+  reward = { id: settings.reward, channel: settings.channel };
+  $("trigger").value = settings.reward ? "reward" : settings.command ? "command" : "all";
   for (const id of FIELDS) {
     if (typeof DEFAULTS[id] === "boolean") $(id).checked = settings[id];
     else $(id).value = settings[id];
@@ -39,19 +45,77 @@ function readForm() {
     else settings[id] = el.value.trim();
   }
   settings.channel = cleanChannel(settings.channel);
+  const trigger = $("trigger").value;
+  settings.command = trigger === "command" ? settings.command || "!tts" : "";
+  // Rewards belong to one channel, so typing another name disconnects it.
+  settings.reward = trigger === "reward" && reward.channel === settings.channel ? reward.id : "";
   return settings;
 }
 
 function update() {
   const settings = readForm();
+  const trigger = $("trigger").value;
+  $("command-panel").hidden = trigger !== "command";
+  $("reward-panel").hidden = trigger !== "reward";
+  if (stopListening && (trigger !== "reward" || listeningTo !== settings.channel)) stopListening();
+  if (!stopListening) showReward(settings);
   const query = toQuery(settings);
   $("volume-value").value = `${settings.volume}%`;
-  $("url").value = settings.channel ? new URL(`overlay.html?${query}`, location.href).href : "";
-  $("url").placeholder = "Type your channel name in step 1 first";
-  $("copy").disabled = !settings.channel;
+  // Without its reward connected, the link would read all of chat.
+  const ready = settings.channel && (trigger !== "reward" || settings.reward);
+  $("url").value = ready ? new URL(`overlay.html?${query}`, location.href).href : "";
+  $("url").placeholder = settings.channel ? "Connect your reward in step 3 first" : "Type your channel name in step 1 first";
+  $("copy").disabled = !ready;
   if (speaker) speaker.output.gain.value = settings.volume / 100;
   try { localStorage.setItem(SAVED, query); } catch { /* storage blocked: just don't remember */ }
 }
+
+function rewardNote(text, good = false) {
+  $("reward-note").textContent = text;
+  $("reward-note").classList.toggle("good", good);
+}
+
+function showReward(settings) {
+  $("reward-connect").disabled = !settings.channel;
+  $("reward-connect").textContent = settings.reward ? "Connect a different one" : "Connect reward";
+  if (settings.reward === HIGHLIGHT) rewardNote("Connected to Highlight My Message", true);
+  else if (settings.reward) rewardNote(rewardLabel || "Connected to your reward", true);
+  else rewardNote(settings.channel ? "" : "Type your channel name in step 1 first");
+}
+
+// Watches chat for the next redemption to learn which reward to use, so no Twitch login is needed.
+// Only the streamer's own redemption counts: in a live chat, a viewer could redeem something else.
+let stopListening = null;
+let listeningTo = "";
+let rewardLabel = "";
+$("reward-connect").addEventListener("click", () => {
+  if (stopListening) {
+    stopListening();
+    return update();
+  }
+  const channel = readForm().channel;
+  listeningTo = channel;
+  $("reward-connect").textContent = "Cancel";
+  rewardNote("Joining your chat…");
+  const disconnect = connectChat(channel, {
+    status(text) {
+      rewardNote(text.startsWith("Connected") ? `Waiting: redeem it in your chat as ${channel}` : text);
+    },
+    room() {},
+    remove() {},
+    message(message) {
+      if (message.user.login !== channel || !message.reward) return;
+      reward = { id: message.reward, channel };
+      rewardLabel = `Connected! Got your message: "${message.text.slice(0, 40)}"`;
+      stopListening();
+      update();
+    },
+  });
+  stopListening = () => {
+    disconnect();
+    stopListening = null;
+  };
+});
 
 let speaker;
 let loading;
