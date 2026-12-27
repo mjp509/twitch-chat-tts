@@ -1,5 +1,22 @@
 # Twitch Chat TTS
 
+<p>
+<img src="https://img.shields.io/github/stars/mjp509/twitch-chat-tts?style=for-the-badge&label=stars&color=f47ee4&labelColor=1d181d&logo=github" alt="stars">
+<img src="https://img.shields.io/github/forks/mjp509/twitch-chat-tts?style=for-the-badge&label=forks&color=f47ee4&labelColor=1d181d&logo=github" alt="forks">
+<img src="https://img.shields.io/github/last-commit/mjp509/twitch-chat-tts?style=for-the-badge&label=last%20commit&color=f47ee4&labelColor=1d181d" alt="last commit">
+<img src="https://img.shields.io/github/license/mjp509/twitch-chat-tts?style=for-the-badge&label=license&color=f47ee4&labelColor=1d181d" alt="license">
+<img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmjp509%2Fmjp509%2Fmain%2Fprofile%2Fbadges%2Ftwitch-chat-tts-views.json&style=for-the-badge&cacheSeconds=3600" alt="views">
+</p>
+<p>
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+<img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+<img src="https://img.shields.io/badge/CSS-663399?style=for-the-badge&logo=css&logoColor=white" alt="CSS">
+<img src="https://img.shields.io/badge/WebAssembly-654FF0?style=for-the-badge&logo=webassembly&logoColor=white" alt="WebAssembly">
+<img src="https://img.shields.io/badge/Twitch%20chat-9146FF?style=for-the-badge&logo=twitch&logoColor=white" alt="Twitch chat">
+<img src="https://img.shields.io/badge/OBS%20Studio-302E31?style=for-the-badge&logo=obsstudio&logoColor=white" alt="OBS Studio">
+<img src="https://img.shields.io/badge/7TV-29B6F6?style=for-the-badge" alt="7TV">
+</p>
+
 A free AI voice that reads your Twitch chat out loud in OBS. It's one browser source: paste a link and you're done.
 
 ![The setup page: type your channel, pick a voice, choose what gets read, and copy the link into OBS](screenshot.png)
