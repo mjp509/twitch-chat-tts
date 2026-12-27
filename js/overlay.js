@@ -60,7 +60,8 @@ async function start() {
   const engine = await loadWithRetry();
   const speaker = new Speaker(engine, {
     volume: settings.volume,
-    maxQueue: settings.maxQueue,
+    // Viewers paid points for these, so never drop one for being too far back in the queue.
+    maxQueue: settings.reward ? Infinity : settings.maxQueue,
     onStart: ({ text, voice }) => debug(`${voice}: ${text}`),
     onError: (error) => debug(`Couldn't say that: ${error.message}`),
   });

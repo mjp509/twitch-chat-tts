@@ -4,7 +4,7 @@ import { Reader, shorten, speakable, speakableEmote, speakableName, twitchEmotes
 import { DEFAULTS } from "../js/settings.js";
 
 const user = (login, extra = {}) => ({ login, name: login, isMod: false, isVip: false, isSub: false, ...extra });
-const msg = (text, extra = {}) => ({ id: "1", text, emotes: "", isReply: false, user: user("sam"), ...extra });
+const msg = (text, extra = {}) => ({ id: "1", text, emotes: "", isReply: false, reward: "", user: user("sam"), ...extra });
 const reader = (settings, now) => new Reader({ ...DEFAULTS, names: false, ...settings }, now);
 
 test("cleans up text", () => {
@@ -106,6 +106,15 @@ test("command mode reads only that command", () => {
   assert.equal(r.read(msg("!TTS hello")), "hello");
   assert.equal(r.read(msg("!ttsx hello")), null);
   assert.equal(r.read(msg("!tts")), null);
+});
+
+test("reward mode reads only that reward", () => {
+  const r = reader({ reward: "abc", command: "!tts" });
+  assert.equal(r.read(msg("hello")), null);
+  assert.equal(r.read(msg("!tts hello")), null);
+  assert.equal(r.read(msg("hello", { reward: "other" })), null);
+  assert.equal(r.read(msg("hello", { reward: "abc" })), "hello");
+  assert.equal(r.read(msg("!wow", { reward: "abc" })), "!wow");
 });
 
 test("who can be read", () => {

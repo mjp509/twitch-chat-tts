@@ -1,5 +1,7 @@
 // Anonymous, read-only connection to Twitch chat. No login, no token.
 
+export const HIGHLIGHT = "highlight";
+
 export function parseLine(line) {
   const tags = {};
   let rest = line;
@@ -26,6 +28,9 @@ export function toMessage({ tags, nick, text }) {
     text: action ? action[1] : text,
     emotes: tags.emotes || "",
     isReply: Boolean(tags["reply-parent-msg-id"]),
+    // The channel point reward this was sent through, or "". Custom rewards only appear in chat
+    // when they ask the viewer for text. "Highlight My Message" has no id, so it gets a name.
+    reward: tags["custom-reward-id"] || (tags["msg-id"] === "highlighted-message" ? HIGHLIGHT : ""),
     user: {
       login: nick.toLowerCase(),
       name: tags["display-name"] || nick,
@@ -37,11 +42,15 @@ export function toMessage({ tags, nick, text }) {
 }
 
 // on: { message(msg), remove(predicate), room(id), status(text) }
+// Returns a function that disconnects.
 export function connectChat(channel, on) {
   let backoff = 1000;
+  let stopped = false;
+  let ws;
 
   function open() {
-    const ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
+    if (stopped) return;
+    ws = new WebSocket("wss://irc-ws.chat.twitch.tv:443");
     // Twitch pings about every 5 minutes. If it goes quiet for longer, the connection is dead.
     let watchdog;
     const alive = () => {
@@ -91,10 +100,16 @@ export function connectChat(channel, on) {
 
     ws.onclose = () => {
       clearTimeout(watchdog);
+      if (stopped) return;
       on.status(`Chat disconnected, retrying in ${backoff / 1000}s`);
       setTimeout(open, backoff);
       backoff = Math.min(backoff * 2, 30_000);
     };
   }
   open();
+
+  return () => {
+    stopped = true;
+    ws.close();
+  };
 }

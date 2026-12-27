@@ -23,9 +23,17 @@ test("parses /me, broadcaster, and lines without text", () => {
   assert.equal(parseLine(":tmi.twitch.tv 001 justinfan1 :Welcome").command, "001");
 });
 
+test("knows which channel point reward a message came through", () => {
+  const reward = (tags) => toMessage(parseLine(`@${tags} :sam!sam@sam.tmi.twitch.tv PRIVMSG #chan :hi`)).reward;
+  assert.equal(reward("custom-reward-id=abc-123;id=1"), "abc-123");
+  assert.equal(reward("id=1;msg-id=highlighted-message"), "highlight");
+  assert.equal(reward("id=1;msg-id=announcement"), "");
+  assert.equal(reward("id=1"), "");
+});
+
 test("settings survive the trip through a URL", () => {
   assert.equal(toQuery({ ...DEFAULTS, channel: "sam" }), "channel=sam");
-  const settings = { ...DEFAULTS, channel: "sam", names: false, volume: 0, command: "!tts", block: "a&b, c=d" };
+  const settings = { ...DEFAULTS, channel: "sam", names: false, volume: 0, command: "!tts", block: "a&b, c=d", reward: "abc-123" };
   assert.deepEqual(parseSettings("?" + toQuery(settings)), settings);
 });
 

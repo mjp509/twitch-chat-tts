@@ -172,7 +172,9 @@ export class Reader {
     if (message.isReply) text = text.replace(/^@\S+\s*/, "");
 
     const command = settings.command.toLowerCase();
-    if (command) {
+    if (settings.reward) {
+      if (message.reward !== settings.reward) return null;
+    } else if (command) {
       const [first] = text.split(/\s+/, 1);
       if (first.toLowerCase() !== command) return null;
       text = text.slice(first.length);

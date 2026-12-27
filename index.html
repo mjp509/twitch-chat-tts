@@ -41,9 +41,27 @@
             <option value="mods">Mods only</option>
           </select>
         </label>
-        <label>Only messages starting with
-          <input id="command" placeholder="Blank reads all of chat" autocomplete="off" spellcheck="false">
+        <label>Which messages
+          <select id="trigger">
+            <option value="all">All of chat</option>
+            <option value="command">Only ones starting with a command</option>
+            <option value="reward">Only a channel point reward</option>
+          </select>
         </label>
+        <label class="wide" id="command-panel">The command
+          <input id="command" placeholder="!tts" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="wide panel" id="reward-panel">
+          <ol>
+            <li>On Twitch, open <b>Creator Dashboard → Viewer Rewards → Channel Points</b> and make a reward, like "Text to speech". Turn on <b>Require Viewer to Enter Text</b>.</li>
+            <li>Click <b>Connect reward</b>, then redeem it in your own chat with any message.</li>
+          </ol>
+          <div class="actions">
+            <button id="reward-connect" type="button">Connect reward</button>
+            <span id="reward-note" class="muted" role="status"></span>
+          </div>
+          <p class="muted">"Highlight My Message" works too, with nothing to make. Needs Twitch Affiliate or Partner.</p>
+        </div>
         <label>Longest message (characters)
           <input id="maxLength" type="number" min="20" max="500">
         </label>
