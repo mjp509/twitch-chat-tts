@@ -1,4 +1,4 @@
-// Names of the channel's 7TV, BTTV and FFZ emotes, so they aren't read out as words.
+// Names of the channel's 7TV, BTTV and FFZ emotes, so they can be said properly or skipped.
 // Twitch's own emotes are marked in each message and need no lookup.
 
 const get = async (url) => {

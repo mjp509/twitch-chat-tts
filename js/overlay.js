@@ -91,7 +91,9 @@ async function start() {
     room(id) {
       if (id === room) return;
       room = id;
-      loadEmoteNames(id, reader.emoteNames).then((n) => debug(`Skipping ${n} 7TV, BTTV and FFZ emotes`));
+      const load = () => loadEmoteNames(id, reader.emoteNames);
+      load().then((n) => debug(`Knows ${n} 7TV, BTTV and FFZ emotes`));
+      setInterval(load, 10 * 60_000); // pick up emotes added during the stream
     },
     message(message) {
       if (control(message) || paused) return;

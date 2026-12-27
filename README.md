@@ -7,7 +7,8 @@ A free AI voice that reads your Twitch chat out loud in OBS. It's one browser so
 - **Free with no limits.** The voice runs on your own PC, so there's no account, API key or monthly character cap.
 - **Fast.** It starts talking about half a second after a message is sent.
 - **42 voices.** By default each chatter is given one of 30 natural voices and keeps it. The other 12 are characters, like a pirate, a demon and an ogre.
-- **Made for chat.** Skips bots, commands, links and emotes (Twitch, 7TV, BTTV and FFZ), and knows what "ngl" and "glhf" mean.
+- **Works with 7TV emotes.** BTTV, FFZ and Twitch emotes too. `catJAM` is said as "cat jam", and a wall of `KEKW` is only said once.
+- **Made for chat.** Skips bots, commands and links, and knows what "ngl" and "glhf" mean.
 - **Safe to leave on.** Deleting a message or timing someone out stops it being read, even halfway through.
 
 ## Setup
@@ -44,7 +45,7 @@ The setup page covers the main ones. They all live in the link, so you can also 
 | `maxLength` | `200` | Longest message to read, in characters |
 | `cooldown` | `0` | Seconds before the same person is read again |
 | `maxQueue` | `8` | Messages waiting to be read. Past this, the oldest is dropped |
-| `emotes` | `0` | `1` reads emote names out loud |
+| `emotes` | `1` | Say emotes by name. `0` skips them, except ones named like normal words, such as `hi` |
 | `block` | | Messages with these words are never read, separated by commas |
 | `ignore` | | Accounts that are never read, separated by commas |
 | `debug` | `0` | `1` shows what the overlay is doing |
@@ -60,7 +61,7 @@ There is no built-in swear filter. If you use Twitch's AutoMod or blocked terms,
 ## Troubleshooting
 
 - **No sound:** check the source isn't muted in the Audio Mixer. If viewers hear it but you don't, do step 4 of the setup.
-- **It ignores my test message:** messages starting with `!`, links and emote-only messages are skipped on purpose. Add `&debug=1` to the link to see what it's doing.
+- **It ignores my test message:** messages starting with `!`, links and faces like `D:` are skipped on purpose. Add `&debug=1` to the link to see what it's doing.
 - **Anything else:** right-click the source and choose **Refresh**.
 
 ## Why this voice

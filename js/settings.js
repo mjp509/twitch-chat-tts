@@ -11,7 +11,7 @@ export const DEFAULTS = {
   maxLength: 200,    // longest message to read, in characters
   maxQueue: 8,       // messages waiting to be read; past this the oldest is dropped
   cooldown: 0,       // seconds before the same person is read again
-  emotes: false,     // read emote names out loud
+  emotes: true,      // say emotes by name (false skips them)
   ignore: "",        // extra accounts to never read, comma separated
   block: "",         // words that stop a message being read, comma separated
   debug: false,      // show what the overlay is doing
