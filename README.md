@@ -122,3 +122,5 @@ To host your own copy, fork this repo and turn on GitHub Pages (**Settings → P
 [MIT](LICENSE). The files in `vendor/` keep their own licenses.
 
 Not affiliated with or endorsed by Twitch or Gradium. Twitch is a trademark of Twitch Interactive, Inc.
+
+Made by [itsmotch](https://twitch.tv/itsmotch). More stream tools at [itsmotch.com](https://itsmotch.com).
